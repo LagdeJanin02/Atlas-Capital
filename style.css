@@ -1,0 +1,809 @@
+html {
+    overflow-y: scroll;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+nav {
+    background-color: #0a2540;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 80px;
+    height: 80px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #c5a059; 
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+}
+
+.menu li {
+    margin-left: 30px; 
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+
+/* Sección Hero */
+.hero {
+    background: linear-gradient(rgba(10, 37, 64, 0.7), rgba(10, 37, 64, 0.7)), 
+    url('https://images.unsplash.com/photo-1520190282873-afe1285c9a2a?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cGFpc2FqZSUyMGRlJTIwbGElMjBjYXNhfGVufDB8fDB8fHww');
+    background-size: cover;
+    background-position: center;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.btn {
+    background-color: #c5a059;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: #a88746;
+}
+
+/* Intro */
+.intro {
+    padding: 60px 10% ;
+    text-align: center;
+    background-color: white;
+}
+
+.intro {
+  background-color: #050a14; 
+  color: #ffffff;
+  padding: 60px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.intro-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center; 
+  gap: 40px; 
+}
+
+.intro-content {
+  flex: 1; 
+}
+
+.intro-content h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.intro-content p {
+  line-height: 1.6;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: #d1d1d1; 
+}
+
+.intro-image {
+  flex: 1; 
+}
+
+.intro-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px; 
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+  display: block;
+}
+
+@media (max-width: 768px) {
+    /* 1. Ajuste del Nav: Permitimos que el contenido crezca y bajamos el padding */
+    nav {
+        padding: 0 20px; /* Reducimos el espacio de 80px a 20px en móviles */
+        height: auto;    /* Permitimos que la altura se ajuste al contenido */
+        min-height: 80px;
+        flex-direction: column; /* Ponemos el logo arriba y el menú abajo */
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    /* 2. El Menú: Lo centramos y le damos espacio */
+    .menu {
+        margin-top: 15px; /* Espacio entre el logo y los botones */
+        padding: 0;
+        justify-content: center;
+        flex-wrap: wrap; /* Si son muchos botones, que bajen a la siguiente línea */
+    }
+
+    .menu li {
+        margin: 5px 10px; /* Espacio equilibrado entre botones del menú */
+    }
+
+    .menu a {
+        font-size: 0.9rem; /* Letra un poquito más pequeña para que quepa todo */
+    }
+
+    /* 3. Logo: Lo centramos en la pantalla del celular */
+    .logo-container {
+        justify-content: center;
+        width: 100%;
+    }
+
+    /* Ajustes que ya tenías (mantenlos) */
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .intro-container {
+        flex-direction: column !important;
+        text-align: center;
+    }
+
+    .container-proyectos, 
+    .contenedor-apartamentos, 
+    .contenedor-casas, 
+    .mvv {
+        grid-template-columns: 1fr !important;
+        padding: 20px 5%;
+    }
+
+    form {
+        width: 90%;
+        margin: 20px auto;
+    }
+}
+
+.intro h2 {
+    color: #0a2540;
+    margin-bottom: 15px;
+}
+
+section h2 {
+    text-align: center;
+    margin-top: 40px;
+    color: #0a2540;
+}
+
+section p {
+    max-width: 800px;
+    margin: 20px auto;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.mvv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 40px 10%;
+}
+
+.mvv div {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-top: 5px solid #c5a059;
+    text-align: center;
+}
+
+.mvv h3 {
+    color: #0a2540;
+    margin-bottom: 10px;
+}
+
+section h2 {
+    text-align: center;
+    margin-top: 40px;
+    color: #0a2540;
+}
+
+section p {
+    max-width: 800px;
+    margin: 20px auto;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.mvv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 40px 10%;
+}
+
+.mvv div {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-top: 5px solid #c5a059;
+    text-align: center;
+}
+
+.mvv h3 {
+    color: #0a2540;
+    margin-bottom: 10px;
+}
+
+.proyectos-seccion {
+    padding: 80px 5%;
+    background-color: #f4f7f6;
+    text-align: center;
+}
+
+.proyectos-seccion h2 {
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    color: #0a2540;
+}
+
+.container-proyectos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px); 
+}
+
+.card-img img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; 
+}
+
+.card-info {
+    padding: 25px;
+    text-align: left;
+}
+
+.card-info h3 {
+    color: #0a2540;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.card-info p {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+/* Botón de la Card */
+.btn-card {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #c5a059; 
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-card:hover {
+    background-color: #0a2540; 
+}
+
+/* Listado de Servicios */
+section ul {
+    list-style: none;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section ul li {
+    background: white;
+    margin-bottom: 10px;
+    padding: 15px 25px;
+    border-left: 4px solid #0a2540;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+    font-weight: 500;
+}
+
+section ul li::before {
+    content: "✓ ";
+    color: #c5a059;
+    font-weight: bold;
+}
+
+/* Formulario de Contacto */
+form {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0a2540;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+form button:hover {
+    background-color: #1a4a7a;
+}
+
+/* Info de Contacto */
+.info {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #555;
+}
+
+.info p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    height: 45px;
+    width: auto;
+    display: block;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #c5a059; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.propiedades-header {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #0a2540;
+    color: white;
+}
+
+.propiedades-header h1 {
+    color: #c5a059;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.contenedor-casas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 40px 10%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.casa-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.casa-card:hover {
+    transform: translateY(-10px);
+}
+
+.casa-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #c5a059;
+    color: white;
+    padding: 5px 15px;
+    font-weight: bold;
+    border-radius: 4px;
+    z-index: 10;
+}
+
+.casa-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; 
+    display: block;
+}
+
+.casa-info {
+    padding: 25px;
+}
+
+.precio {
+    display: block;
+    color: #c5a059;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.casa-info h3 {
+    color: #0a2540;
+    margin-bottom: 5px;
+}
+
+.ubicacion {
+    color: #777;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.detalles {
+    border-top: 1px solid #eee;
+    padding: 15px 0;
+    margin-bottom: 15px;
+    color: #444;
+    font-size: 0.9rem;
+}
+
+.btn-info {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background-color: #0a2540;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-info:hover {
+    background-color: #c5a059;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.propiedades-header {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #fff;
+    border-bottom: 2px solid #eaeaea;
+}
+
+.propiedades-header h1 {
+    font-size: 2.8rem;
+    color: #1a1a1a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+.propiedades-header {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.propiedades-header h1 {
+    font-size: 2.5rem;
+    color: #1a2a3a;
+    margin-bottom: 10px;
+}
+
+.contenedor-apartamentos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 50px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.apto-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.apto-card:hover {
+    transform: translateY(-8px);
+}
+
+.apto-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #c5a059;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.apto-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.apto-info {
+    padding: 20px;
+}
+
+.precio {
+    color: #1a2a3a; 
+    font-size: 1.4rem;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.apto-info h3 {
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+    color: #222;
+}
+
+.ubicacion {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.detalles {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.btn-info {
+    display: block;
+    text-align: center;
+    background: #1a2a3a; 
+    color: #fff;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 5px;
+    margin-top: 15px;
+    transition: background 0.3s;
+    font-weight: 500;
+}
+
+.btn-info:hover {
+    background: #2a3e52; 
+}
+
+:root {
+  --azul-marino: #1a2a3a;
+  --blanco: #ffffff;
+  --gris-claro: #f4f4f4;
+  --dorado: #c5a059;
+}
+
+.contenedor-apartamentos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 50px 5%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.apto-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.apto-card:hover {
+  transform: translateY(-10px);
+}
+
+.apto-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.apto-tag {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: var(--dorado);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  z-index: 10;
+}
+
+.apto-info {
+  padding: 20px;
+}
+
+.precio {
+  color: var(--azul-marino);
+  font-size: 1.4rem;
+  font-weight: bold;
+  display: block;
+}
+
+.apto-info h3 {
+  margin: 10px 0;
+  color: var(--azul-marino);
+}
+
+.ubicacion {
+  color: #777;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+.detalles {
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.btn-info {
+  display: block;
+  text-align: center;
+  background-color: var(--azul-marino);
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.btn-info:hover {
+  background-color: #2c3e50;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    
+    .intro-container {
+        flex-direction: column !important;
+        text-align: center;
+    }
+
+    .intro-image, .intro-content {
+        width: 100%;
+    }
+
+    
+    .container-proyectos, 
+    .contenedor-apartamentos, 
+    .contenedor-casas, 
+    .mvv {
+        grid-template-columns: 1fr !important;
+        padding: 20px 5%;
+    }
+
+    
+    form {
+        width: 90%;
+        margin: 20px auto;
+    }
+}
